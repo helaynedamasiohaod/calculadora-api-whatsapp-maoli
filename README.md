@@ -1,73 +1,136 @@
-# React + TypeScript + Vite
+# Calculadora de Custos — API WhatsApp Business Maoli
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ferramenta web para estimar os custos mensais de uso da API WhatsApp Business, considerando disparos de mensagens (Utilitário e Marketing) e mensagens trocadas.
 
-Currently, two official plugins are available:
+**URL em produção:** [calculadora.maoliai.com](https://calculadora.maoliai.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## O que faz
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Calcula o custo de **disparos de mensagens** por modelo (Utilitário ou Marketing)
+- Calcula o custo de **mensagens trocadas** (conversas iniciadas pelo usuário)
+- Exibe os totais em **USD e BRL** com cotação atualizada em tempo real
+- Permite adicionar múltiplas linhas de disparo (diferentes réguas/campanhas)
+- Busca a cotação USD/BRL automaticamente via API pública
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tabela de preços (API WhatsApp Business — Brasil)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Modelo | Custo por mensagem |
+|--------|-------------------|
+| Utilitário | US$ 0,0068 |
+| Marketing | US$ 0,0625 |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Utilitário:** mensagens transacionais — confirmações, notificações de pedido, alertas, OTP. Iniciadas pela empresa após opt-in do usuário.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Marketing:** mensagens promocionais, ofertas, campanhas de engajamento. Iniciadas pela empresa para divulgação de produtos e serviços.
+
+> Os templates são criados e gerenciados na plataforma Maoli.
+
+---
+
+## Stack
+
+| Tecnologia | Versão | Função |
+|-----------|--------|--------|
+| React | 19 | UI |
+| TypeScript | 5 | Tipagem |
+| Vite | 6 | Build e dev server |
+| Tailwind CSS | 4 | Estilização |
+| Lucide React | — | Ícones |
+
+---
+
+## Estrutura do projeto
+
+```
+calculadora-api-whatsapp-maoli/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── components/
+│   │   └── CalculadoraWhatsApp.tsx   # Componente principal com toda a lógica
+│   ├── assets/
+│   │   └── hero.png
+│   ├── App.tsx                        # Entrada da aplicação
+│   ├── main.tsx                       # Bootstrap React
+│   └── index.css                      # Estilos globais e tema
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Como rodar localmente
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Pré-requisitos:** Node.js 18+
+
+```bash
+# Instalar dependências
+npm install
+
+# Iniciar servidor de desenvolvimento
+npm run dev
+```
+
+Acesse `http://localhost:5173`
+
+```bash
+# Build para produção
+npm run build
+
+# Preview do build
+npm run preview
+```
+
+---
+
+## Deploy
+
+O projeto está hospedado na **Vercel** com deploy automático a cada push na branch `master`.
+
+| Item | Valor |
+|------|-------|
+| Plataforma | Vercel (Hobby) |
+| Repositório | [github.com/helaynedamasiohaod/calculadora-api-whatsapp-maoli](https://github.com/helaynedamasiohaod/calculadora-api-whatsapp-maoli) |
+| URL Vercel | calculadora-api-whatsapp-maoli.vercel.app |
+| URL customizada | calculadora.maoliai.com |
+
+### Configuração de domínio customizado
+
+O domínio `maoliai.com` está registrado no **Cloudflare**. A configuração DNS utiliza:
+
+| Tipo | Nome | Valor | Proxy |
+|------|------|-------|-------|
+| CNAME | `calculadora` | `fcb24ee806e7dd0d.vercel-dns-017.com` | DNS only (cinza) |
+
+> O proxy do Cloudflare deve ficar **desativado** (nuvem cinza). Se ativado, a Vercel não consegue verificar o domínio.
+
+---
+
+## API de cotação
+
+A cotação USD/BRL é buscada da API pública [AwesomeAPI](https://economia.awesomeapi.com.br):
+
+```
+GET https://economia.awesomeapi.com.br/json/last/USD-BRL
+```
+
+Em caso de falha na requisição, a cotação padrão `5.26` é mantida sem interromper o funcionamento da calculadora.
+
+---
+
+## Lógica de cálculo
+
+```
+Custo de envio     = Σ (quantidade_disparo × custo_por_modelo)
+Custo trocadas     = quantidade_trocadas × US$ 0,0068
+Total USD          = custo_envio + custo_trocadas
+Total BRL          = total_USD × cotacao_atual
 ```
