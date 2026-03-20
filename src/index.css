@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "Jost", sans-serif;
+
+  /* Maoli Color Palette */
+  --color-teal: #008f6f;
+  --color-mauve: #A06BC8;
+  --color-violet: #614da2;
+  --color-violet-light: #8B6FD4;
+  --color-red: #EF4444;
+
+  --color-bg-base: #0A090C;
+  --color-bg-surface: #15131A;
+  --color-bg-surface-2: #1F1B27;
+  --color-divider: #2E2A3A;
+
+  --color-text-primary: #F0EEF5;
+  --color-text-secondary: #BDB5CC;
+  --color-text-muted: #706880;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-bg-base text-text-primary antialiased;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+    font-weight: 400;
+  }
+
+  label, .label {
+    @apply font-label uppercase tracking-[4px];
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(160, 107, 200, 0.12);
+}
